@@ -1,0 +1,27 @@
+{
+  "manifest_version": 2,
+  "name": "Tab Lock Extension",
+  "version": "1.0",
+  "description": "An extension to lock tabs and prevent new tabs from being created.",
+  "permissions": ["tabs", "<all_urls>"],
+  "background": {
+    "scripts": ["background.js"],
+    "persistent": false
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content.js"]
+    }
+  ],
+  "icons": {
+    "48": "icons/icon.png"
+  },
+  "browser_action": {
+    "default_icon": {
+      "16": "icons/icon.png"
+    },
+    "default_title": "Lock/Unlock Tab",
+    "default_popup": "popup.html"
+  }
+}
